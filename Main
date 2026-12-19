@@ -5,10 +5,21 @@ public class Main {
         boolean isTaxable = true;
         String item = "Router";
 
-        double totalCost = qty * unitPrice;
+        final double VAT_RATE = 0.18;
+
+        double subtotal = qty * unitPrice;
+        double vat = 0;
+
+        if (isTaxable) {
+            vat = subtotal * VAT_RATE;
+        }
+
+        double totalCost = subtotal + vat;
 
         System.out.println("Item: " + item);
-        System.out.println("Taxable: " + isTaxable);
+        System.out.println("Quantity: " + qty);
+        System.out.println("Unit Price: UGX " + unitPrice);
+        System.out.println("VAT: " + (VAT_RATE * 100) + "%");
         System.out.println("Total Cost: UGX " + totalCost);
     }
 }
